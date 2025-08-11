@@ -1,31 +1,22 @@
-import { withAuth } from "next-auth/middleware"
-import { NextResponse } from "next/server"
+import { getToken } from "next-auth/jwt";
+import { NextResponse } from "next/server";
 
-export default withAuth(
-  function middleware(req) {
-    // Si el usuario está autenticado y está en la página principal (login)
-    if (req.nextUrl.pathname === "/" && req.nextauth.token) {
-      // Redirigir directamente a /home - NO puede acceder al login
-      return NextResponse.redirect(new URL("/home", req.url))
-    }
-  },
-  {
-    callbacks: {
-      authorized: ({ token, req }) => {
-        // Página principal (/) - solo usuarios NO autenticados
-        if (req.nextUrl.pathname === "/") {
-          return !token // true si NO hay token, false si hay token
-        }
-        // Otras rutas requieren autenticación
-        return !!token
-      }
-    }
+export async function middleware(req) {
+  const token = await getToken({ req });
+  const { pathname } = req.nextUrl;
+
+  // Si el usuario ya está autenticado y va al login se manda a /home
+  if (pathname === "/" && token) {
+    return NextResponse.redirect(new URL("/home", req.url));
   }
-)
+
+  // Si intenta entrar a /home y no está autenticado se mandarla al login
+  if (pathname.startsWith("/home") && !token) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+  return NextResponse.next();
+}
 
 export const config = {
-  matcher: [
-    "/",           // Proteger página principal (solo usuarios NO autenticados)
-    "/home/:path*" // Proteger rutas de home (solo usuarios autenticados)
-  ]
-}
+  matcher: ["/", "/home/:path*"],
+};

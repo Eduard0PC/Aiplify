@@ -10,16 +10,16 @@ const handler = NextAuth({
         "https://accounts.spotify.com/authorize?scope=user-read-email,user-top-read,playlist-read-private",
     }),
   ],
+  pages: {
+    signIn: "/", 
+  },
   session: {
     strategy: "jwt",
-    maxAge: 30 * 24 * 60 * 60, // 30 días en segundos
-    updateAge: 24 * 60 * 60,   // Actualizar cada 24 horas
-  },
-  jwt: {
-    maxAge: 30 * 24 * 60 * 60, // 30 días en segundos
+    maxAge: 30 * 24 * 60 * 60,
+    updateAge: 24 * 60 * 60,
   },
   callbacks: {
-    async jwt({ token, account, profile }) {
+    async jwt({ token, account }) {
       if (account) {
         token.accessToken = account.access_token;
         token.refreshToken = account.refresh_token;
@@ -29,9 +29,6 @@ const handler = NextAuth({
     async session({ session, token }) {
       session.accessToken = token.accessToken;
       return session;
-    },
-    async redirect({ url, baseUrl }) {
-      return "/home"; // Redirige siempre a /home después de iniciar sesión
     },
   },
 });
