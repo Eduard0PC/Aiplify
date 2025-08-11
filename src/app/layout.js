@@ -4,27 +4,13 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import Header from "@/components/Header";
 
-const metadataBase = {
+export const metadata = {
+  title: "Aiplify",
+  description: "Checa tus estadísticas de Spotify con IA",
   icons: {
     icon: "/favicon.ico",
   },
 };
-
-export async function generateMetadata({ params }) {
-  if (params?.slug === "home") {
-    return {
-      ...metadataBase,
-      title: "Dashboard - Aiplify",
-      description: "Tu panel personalizado",
-    };
-  }
-
-  return {
-    ...metadataBase,
-    title: "Aiplify",
-    description: "Checa tus estadísticas de Spotify",
-  };
-}
 
 export default async function RootLayout({ children }) {
   const session = await getServerSession(authOptions);
