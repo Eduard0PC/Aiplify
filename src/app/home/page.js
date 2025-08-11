@@ -44,7 +44,7 @@ export default function Home() {
   if (!session) return <p>No estás autenticado</p>;
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="mt-20 min-h-screen p-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white">Bienvenido, {session.user.name}</h1>

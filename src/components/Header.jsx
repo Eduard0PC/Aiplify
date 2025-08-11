@@ -4,9 +4,9 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useSession, signOut, signIn } from 'next-auth/react';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
-export default function Header() {
+
+export default function Header({ session }) {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
-  const { data: session } = useSession();
   const profileRef = useRef(null);
 
   useEffect(() => {
@@ -20,12 +20,12 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
   const handleSignOut = () => {
-    signOut();
+    signOut({ callbackUrl: "/" });
     setShowProfileMenu(false);
   };
 
   return (
-    <header className="w-full bg-black/20 backdrop-blur-sm border-b border-white/10">
+    <header className="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-sm border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo de Aiplify */}
