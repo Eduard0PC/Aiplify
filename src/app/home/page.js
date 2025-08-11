@@ -46,23 +46,15 @@ export default function Home() {
   return (
     <div className="min-h-screen p-8">
       <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold">Bienvenido, {session.user.name}</h1>
-            <p className="text-gray-600 mt-2">
-              Sesión activa: {timeLeft}
-            </p>
-          </div>
-          <button 
-            onClick={() => signOut()} 
-            className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
-          >
-            Cerrar sesión
-          </button>
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-white">Bienvenido, {session.user.name}</h1>
+          <p className="text-white/80 mt-2">
+            Sesión activa: {timeLeft}
+          </p>
         </div>
-        
+
         {/* Aquí irá el contenido principal de tu app */}
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-white/10 backdrop-blur-sm rounded-lg border border-white/20 p-6 text-white">
           <p>Tu dashboard de Aiplify está listo para mostrar:</p>
           <ul className="mt-4 space-y-2">
             <li>• Tus artistas más escuchados</li>

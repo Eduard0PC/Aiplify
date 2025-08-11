@@ -19,6 +19,17 @@ const handler = NextAuth({
     maxAge: 30 * 24 * 60 * 60, // 30 días en segundos
   },
   callbacks: {
+    async jwt({ token, account, profile }) {
+      if (account) {
+        token.accessToken = account.access_token;
+        token.refreshToken = account.refresh_token;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      session.accessToken = token.accessToken;
+      return session;
+    },
     async redirect({ url, baseUrl }) {
       return "/home"; // Redirige siempre a /home después de iniciar sesión
     },
