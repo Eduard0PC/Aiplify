@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import SpotifyIcon from "@/components/icons/SpotifyIcon";
+import { signIn } from "next-auth/react";
 
 export default function Home() {
   return (
@@ -23,7 +24,7 @@ export default function Home() {
 
       <button
         onClick={() => signIn("spotify")}
-        className="flex items-center gap-3 bg-green-500 hover:bg-green-400 text-black font-semibold px-6 py-3 rounded-full shadow-lg transition-transform transform hover:scale-105"
+        className="cursor-pointer flex items-center gap-3 bg-green-500 hover:bg-green-400 text-black font-semibold px-6 py-3 rounded-full shadow-lg transition-transform transform hover:scale-105"
       >
         <SpotifyIcon className="size-6" />
         Iniciar sesión con Spotify

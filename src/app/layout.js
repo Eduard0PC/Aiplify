@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Providers from "@/components/Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,7 +29,9 @@ export default function RootLayout({ children }) {
         <div className="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 
   [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,rgba(29,185,84,0.8)_100%)]">
         </div>
-        {children}
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );
