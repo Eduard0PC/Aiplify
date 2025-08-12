@@ -18,9 +18,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="es">
       <body>
-        <div className="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 
-          [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,rgba(29,185,84,0.8)_100%)]">
-        </div>
+      <div className="absolute inset-0 bg-[#1DB954] bg-[size:20px_20px] opacity-20 blur-[100px]"></div>
         <Providers session={session}>
           <Header session={session} />
           {children}
