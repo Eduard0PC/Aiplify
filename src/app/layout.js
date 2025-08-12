@@ -18,7 +18,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="es">
       <body>
-      <div className="absolute inset-0 bg-[#1DB954] bg-[size:20px_20px] opacity-20 blur-[100px]"></div>
+      <div className="absolute inset-0 bg-[#1DB954] bg-[size:20px_20px] opacity-20 blur-[100px] -z-10"></div>
         <Providers session={session}>
           <Header session={session} />
           {children}
