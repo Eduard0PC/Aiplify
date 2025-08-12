@@ -14,10 +14,11 @@ async function obtenerMensajeIA(artistNames) {
 
     // Crear el prompt para la IA
     const artistList = artistNames.join(', ');
-    const prompt = `Genera una frase corta, divertida y personalizada sobre mi gusto musical basándote en mis artistas más escuchados del mes, que son:
-    ${artistList}. La frase debe incluir al menos una referencia o chiste relacionado con la música o estilo de alguno de esos artistas, usando un tono ingenioso y ligero. 
-    No hagas un texto genérico ni una lista, 
-    sino una sola frase que parezca hecha especialmente para mí, como si fuera un comentario que podría poner en redes sociales.`;
+    const prompt = `Crea una sola frase, breve y divertida, que parezca hecha a la medida para mí, usando como base mis artistas más escuchados del mes: ${artistList}.
+    La frase debe incluir al menos una referencia clara, ingeniosa o un chiste relacionado con la música, el estilo, letras o personalidad de uno o varios de esos artistas.
+    Debe sonar original y única (evita frases genéricas o clichés), hacer énfasis que es del mes y tener un tono ingenioso, fresco y ligero, como si fuera un comentario espontáneo.
+    No incluyas listas, párrafos ni explicaciones: solo la frase final sin comillas.`;
+
 
     console.log("Prompt enviado a la IA:", prompt);
 
