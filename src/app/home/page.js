@@ -9,6 +9,11 @@ export const metadata = {
   description: "Pagina principal de Aiplify",
 };
 
+const defaultMessage= {
+  artists: "Disfruta de tus artistas favoritos",
+  songs: "Disfruta de tus canciones favoritas",
+};
+
 async function obtenerMensajeIA(artistNames) {
   try {
     console.log("Intentando conectar con IA para artistas:", artistNames);
@@ -27,10 +32,10 @@ async function obtenerMensajeIA(artistNames) {
     const message = await analizarConOpenRouter(prompt);
 
     console.log("Mensaje IA recibido:", message);
-    return message || "Disfruta de tu música favorita";
+    return message;
   } catch (error) {
     console.error("Error en obtenerMensajeIA:", error);
-    return "Disfruta de tu música favorita";
+    return defaultMessage.artists;
   }
 }
 
@@ -48,10 +53,10 @@ async function obtenerMensajeIACanciones(songNames) {
     const message = await analizarConOpenRouter(prompt);
 
     console.log("Mensaje IA recibido para canciones:", message);
-    return message || "Disfruta de tus canciones favoritas";
+    return message;
   } catch (error) {
     console.error("Error en obtenerMensajeIACanciones:", error);
-    return "Disfruta de tus canciones favoritas";
+    return defaultMessage.songs;
   }
 }
 
@@ -83,13 +88,13 @@ export default async function Home() {
   const topSongs = songsData.items || [];
 
   // Mensajes IA
-  let mensajeIAArtistas = "Disfruta de tu música favorita";
+  let mensajeIAArtistas = defaultMessage.artists;
   if (topArtists.length > 0) {
     const artistNames = topArtists.map((a) => a.name);
     mensajeIAArtistas = await obtenerMensajeIA(artistNames);
   }
 
-  let mensajeIACanciones = "Disfruta de tus canciones favoritas";
+  let mensajeIACanciones = defaultMessage.songs;
   if (topSongs.length > 0) {
     const songNames = topSongs.map((s) => s.name);
     mensajeIACanciones = await obtenerMensajeIACanciones(songNames);
