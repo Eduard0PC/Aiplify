@@ -40,7 +40,7 @@ async function obtenerMensajeIACanciones(songNames) {
     
     const songList = songNames.join(', ');
     const prompt = `Crea una frase breve, ingeniosa y divertida que hable de mis canciones más escuchadas del mes: ${songList}.
-    Que incluya alguna referencia original, chiste o comentario sobre las letras, estilo o ambiente de esas canciones.
+    Que incluya alguna referencia original, chiste o comentario sobre el título de las canciones.
     Debe ser fresco, único, y reflejar que es del mes actual. Solo una frase, sin explicaciones ni listas: solo la frase final sin comillas.`;
 
     console.log("Prompt enviado a la IA para canciones:", prompt);
