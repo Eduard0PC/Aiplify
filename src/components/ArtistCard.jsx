@@ -48,7 +48,7 @@ export default function ArtistCard({ artist, position, className = "" }) {
                 genreBg: "from-[#1e2b3d] to-[#2a3a5a]",
                 genreBorder: "border-[#10b981]",
                 genreHover: "hover:from-[#10b981] hover:to-[#047857]",
-                statBg: "from-[#1e2b3d] to-[#2a3a5a]",
+                statBg: "from-[#1e2b0d] to-[#2a3a5a]",
                 statBorder: "border-[#10b981]/30",
                 pulseColor: "bg-[#10b981]",
                 barBg: "from-[#10b981] to-[#047857]"
@@ -98,40 +98,40 @@ export default function ArtistCard({ artist, position, className = "" }) {
     return (
         <div
             onClick={handleCardClick}
-            className={`group relative bg-gradient-to-br ${theme.bg} border ${theme.border} hover:${theme.borderHover} rounded-lg p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl ${theme.shadow} ${className} cursor-pointer`}
+            className={`group relative bg-gradient-to-br ${theme.bg} border ${theme.border} hover:${theme.borderHover} rounded-lg p-4 sm:p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl ${theme.shadow} ${className} cursor-pointer`}
         >
             {/* Badge de posición */}
             {position && (
-                <div className={`absolute -top-3 -left-3 w-12 h-12 bg-gradient-to-br ${theme.badge} rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg`}>
+                <div className={`absolute -top-2 -left-2 sm:-top-3 sm:-left-3 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br ${theme.badge} rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-lg`}>
                     #{position}
                 </div>
             )}
 
-            <div className="flex items-center space-x-6">
+            <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
                 {/* Imagen del artista */}
-                <div className="relative flex-shrink-0">
+                <div className="relative flex-shrink-0 flex justify-center">
                     <img
                         src={artist.images[0]?.url}
                         alt={artist.name}
-                        className="w-32 h-32 object-cover rounded-lg shadow-lg"
+                        className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-lg shadow-lg"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-lg"></div>
                 </div>
 
                 {/* Información del artista */}
-                <div className="flex-1 space-y-4">
+                <div className="flex-1 space-y-3 sm:space-y-4 text-center sm:text-left w-full">
                     <div>
-                        <h3 className={`text-2xl font-bold text-white ${theme.titleHover} transition-colors duration-300 mb-2`}>
+                        <h3 className={`text-xl sm:text-2xl font-bold text-white ${theme.titleHover} transition-colors duration-300 mb-2`}>
                             {artist.name}
                         </h3>
 
                         {/* Géneros */}
                         {artist.genres && artist.genres.length > 0 && (
-                            <div className="flex flex-wrap gap-2 mb-4">
-                                {artist.genres.slice(0, 5).map((genre, idx) => (
+                            <div className="flex flex-wrap gap-2 mb-3 sm:mb-4 justify-center sm:justify-start">
+                                {artist.genres.slice(0, 3).map((genre, idx) => (
                                     <span
                                         key={idx}
-                                        className={`px-3 py-1 bg-gradient-to-r ${theme.genreBg} border ${theme.genreBorder} rounded-full text-sm text-[#ecf0f1] font-medium ${theme.genreHover} hover:text-white transition-all duration-200`}
+                                        className={`px-2 py-1 sm:px-3 sm:py-1 bg-gradient-to-r ${theme.genreBg} border ${theme.genreBorder} rounded-full text-xs sm:text-sm text-[#ecf0f1] font-medium ${theme.genreHover} hover:text-white transition-all duration-200`}
                                     >
                                         {genre}
                                     </span>
@@ -140,20 +140,19 @@ export default function ArtistCard({ artist, position, className = "" }) {
                         )}
                     </div>
 
-                    {/* Estadísticas */}
-                    <div className="grid grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
                         {/* Popularidad */}
-                        <div className={`bg-gradient-to-br ${theme.statBg} p-4 rounded-lg border ${theme.statBorder}`}>
+                        <div className={`bg-gradient-to-br ${theme.statBg} p-3 sm:p-4 rounded-lg border ${theme.statBorder}`}>
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-[#b3b3b3] text-sm font-medium">Popularidad</span>
+                                <span className="text-[#b3b3b3] text-xs sm:text-sm font-medium">Popularidad</span>
                                 <div className="flex items-center space-x-2">
                                     <div className={`w-2 h-2 ${theme.pulseColor} rounded-full animate-pulse`}></div>
-                                    <span className="text-sm text-[#ecf0f1]">
+                                    <span className="text-xs sm:text-sm text-[#ecf0f1]">
                                         {getPopularityText(artist.popularity)}
                                     </span>
                                 </div>
                             </div>
-                            <div className={`text-2xl font-bold ${getPopularityColor(artist.popularity)}`}>
+                            <div className={`text-xl sm:text-2xl font-bold ${getPopularityColor(artist.popularity)}`}>
                                 {artist.popularity}%
                             </div>
                             {/* Barra de popularidad */}
@@ -167,12 +166,12 @@ export default function ArtistCard({ artist, position, className = "" }) {
 
                         {/* Seguidores */}
                         {artist.followers && (
-                            <div className={`bg-gradient-to-br ${theme.statBg} p-4 rounded-lg border ${theme.statBorder}`}>
-                                <span className="text-[#ecf0f1] text-sm font-medium block mb-2">Seguidores</span>
-                                <div className="text-2xl font-bold text-white">
+                            <div className={`bg-gradient-to-br ${theme.statBg} p-3 sm:p-4 rounded-lg border ${theme.statBorder}`}>
+                                <span className="text-[#ecf0f1] text-xs sm:text-sm font-medium block mb-2">Seguidores</span>
+                                <div className="text-xl sm:text-2xl font-bold text-white">
                                     {artist.followers.total.toLocaleString()}
                                 </div>
-                                <div className="text-[#ecf0f1] text-sm mt-1">
+                                <div className="text-[#ecf0f1] text-xs sm:text-sm mt-1">
                                     en Spotify
                                 </div>
                             </div>
@@ -182,9 +181,9 @@ export default function ArtistCard({ artist, position, className = "" }) {
             </div>
 
             {/* Indicador visual de que es clickeable */}
-            <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className={`w-8 h-8 bg-gradient-to-br ${theme.badge} rounded-full flex items-center justify-center shadow-lg`}>
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className={`w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br ${theme.badge} rounded-full flex items-center justify-center shadow-lg`}>
+                    <svg className="w-3 h-3 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                 </div>
