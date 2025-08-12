@@ -9,7 +9,7 @@ export default function HomeClient({ session }) {
     useEffect(() => {
         const fetchTopArtists = async () => {
             try {
-                const res = await fetch("https://api.spotify.com/v1/me/top/artists?limit=5", {
+                const res = await fetch("https://api.spotify.com/v1/me/top/artists?limit=5&time_range=short_term", {
                     headers: {
                         Authorization: `Bearer ${session.accessToken}`,
                     },
@@ -29,7 +29,7 @@ export default function HomeClient({ session }) {
             <div className="max-w-4xl mx-auto">
                 <div className="text-center mb-12">
                     <h2 className="text-4xl font-bold mb-4">
-                        Tus Artistas Más Escuchados
+                        Tus Artistas Más Escuchados del Mes
                     </h2>
                     <p className="text-[#b3b3b3] text-lg">
                         Descubre tu música favorita y explora nuevos artistas
