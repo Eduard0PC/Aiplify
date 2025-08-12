@@ -31,7 +31,7 @@ export default async function Home() {
     next: { revalidate: 0 },
   });
   const dataArtist = await resArtist.json();
-  const topArtist = dataArtist.items[0];
+  const topArtist = dataArtist.items?.[0] || null;
 
   // Fetch canciones
   const resSong = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=1&time_range=short_term`, {
@@ -39,10 +39,10 @@ export default async function Home() {
     next: { revalidate: 0 },
   });
   const dataSong = await resSong.json();
-  const topSong = dataSong.items[0];;
+  const topSong = dataSong.items?.[0] || null;
 
-  // Mensajes IA 
-  const mensajeIA = await obtenerMensajeIA(topArtist.name, topSong.name);
+  // Mensajes IA
+  const mensajeIA = await obtenerMensajeIA(topArtist?.name, topSong?.name);
 
   return (
     <HomeClient

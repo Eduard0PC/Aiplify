@@ -1,6 +1,6 @@
 'use client';
 
-export default function ArtistCard({ artist, position, className = "" }) {
+export default function ArtistCard({ artist, position, className = "", customTheme }) {
     const getCardTheme = (popularity) => {
         if (popularity >= 80) {
             // Tema dorado para artistas muy populares
@@ -93,7 +93,7 @@ export default function ArtistCard({ artist, position, className = "" }) {
         }
     };
 
-    const theme = getCardTheme(artist.popularity);
+    const theme = customTheme || getCardTheme(artist.popularity);
 
     return (
         <div

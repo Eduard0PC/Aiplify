@@ -1,6 +1,6 @@
 'use client';
 
-export default function SongCard({ song, position, className = "" }) {
+export default function SongCard({ song, position, className = "", customTheme}) {
     const getCardTheme = (popularity) => {
         if (popularity >= 80) {
             return {
@@ -95,7 +95,7 @@ export default function SongCard({ song, position, className = "" }) {
         }
     };
 
-    const theme = getCardTheme(song.popularity);
+    const theme = customTheme || getCardTheme(song.popularity);
 
     return (
         <div
