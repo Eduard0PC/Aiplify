@@ -17,11 +17,18 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="es">
-      <body>
-      <div className="absolute inset-0 bg-[#1DB954] bg-[size:20px_20px] opacity-20 blur-[100px] -z-10"></div>
+      <body className="min-h-screen bg-black">
+        {/* Fondo fijo que cubre toda la página */}
+        <div className="fixed inset-0 bg-[#1DB954] bg-[size:20px_20px] opacity-20 blur-[100px] -z-10"></div>
+        
+        {/* Fondo adicional para asegurar cobertura completa */}
+        <div className="fixed inset-0 bg-black -z-20"></div>
+        
         <Providers session={session}>
           <Header session={session} />
-          {children}
+          <main className="relative z-10">
+            {children}
+          </main>
         </Providers>
       </body>
     </html>

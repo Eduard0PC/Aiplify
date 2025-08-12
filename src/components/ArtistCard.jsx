@@ -1,0 +1,194 @@
+'use client';
+
+export default function ArtistCard({ artist, position, className = "" }) {
+    const getCardTheme = (popularity) => {
+        if (popularity >= 80) {
+            // Tema dorado para artistas muy populares
+            return {
+                bg: "from-[#2d1b0d] via-[#4a2c0f] to-[#8b4513]",
+                border: "border-[#ffd700]",
+                borderHover: "hover:border-[#ffed4e]",
+                shadow: "hover:shadow-[#ffd700]/30",
+                badge: "from-[#ffd700] to-[#ff8c00]",
+                titleHover: "group-hover:text-[#ffd700]",
+                genreBg: "from-[#3d2b0d] to-[#5a3a0f]",
+                genreBorder: "border-[#ffd700]",
+                genreHover: "hover:from-[#ffd700] hover:to-[#ff8c00]",
+                statBg: "from-[#3d2b0d] to-[#5a3a0f]",
+                statBorder: "border-[#ffd700]/30",
+                pulseColor: "bg-[#ffd700]",
+                barBg: "from-[#ffd700] to-[#ff8c00]"
+            };
+        } else if (popularity >= 60) {
+            // Tema azul para artistas populares
+            return {
+                bg: "from-[#0d1b2d] via-[#0f2c4a] to-[#134a8b]",
+                border: "border-[#4a90e2]",
+                borderHover: "hover:border-[#64b5f6]",
+                shadow: "hover:shadow-[#4a90e2]/20",
+                badge: "from-[#4a90e2] to-[#1e3a8a]",
+                titleHover: "group-hover:text-[#64b5f6]",
+                genreBg: "from-[#1e2b3d] to-[#2a3a5a]",
+                genreBorder: "border-[#4a90e2]",
+                genreHover: "hover:from-[#4a90e2] hover:to-[#1e3a8a]",
+                statBg: "from-[#1e2b3d] to-[#2a3a5a]",
+                statBorder: "border-[#4a90e2]/30",
+                pulseColor: "bg-[#4a90e2]",
+                barBg: "from-[#4a90e2] to-[#1e3a8a]"
+            };
+        } else if (popularity >= 40) {
+            // Tema verde para artistas conocidos
+            return {
+                bg: "from-[#0d2d1b] via-[#0f4a2c] to-[#138b4a]",
+                border: "border-[#10b981]",
+                borderHover: "hover:border-[#34d399]",
+                shadow: "hover:shadow-[#10b981]/20",
+                badge: "from-[#10b981] to-[#047857]",
+                titleHover: "group-hover:text-[#34d399]",
+                genreBg: "from-[#1e2b3d] to-[#2a3a5a]",
+                genreBorder: "border-[#10b981]",
+                genreHover: "hover:from-[#10b981] hover:to-[#047857]",
+                statBg: "from-[#1e2b3d] to-[#2a3a5a]",
+                statBorder: "border-[#10b981]/30",
+                pulseColor: "bg-[#10b981]",
+                barBg: "from-[#10b981] to-[#047857]"
+            };
+        } else {
+            // Tema púrpura para artistas emergentes
+            return {
+                bg: "from-[#2d0d2d] via-[#4a0f4a] to-[#8b138b]",
+                border: "border-[#a855f7]",
+                borderHover: "hover:border-[#c084fc]",
+                shadow: "hover:shadow-[#a855f7]/20",
+                badge: "from-[#a855f7] to-[#3a0fd4]",
+                titleHover: "group-hover:text-[#c084fc]",
+                genreBg: "from-[#3d1e3d] to-[#5a2a5a]",
+                genreBorder: "border-[#a855f7]",
+                genreHover: "hover:from-[#a855f7] hover:to-[#3a0fd4]",
+                statBg: "from-[#3d1e3d] to-[#5a2a5a]",
+                statBorder: "border-[#a855f7]/30",
+                pulseColor: "bg-[#a855f7]",
+                barBg: "from-[#a855f7] to-[#3a0fd4]"
+            };
+        }
+    };
+
+    const getPopularityColor = (popularity) => {
+        if (popularity >= 80) return "text-[#ffd700]";
+        if (popularity >= 60) return "text-[#64b5f6]";
+        if (popularity >= 40) return "text-[#34d399]";
+        return "text-[#c084fc]";
+    };
+
+    const getPopularityText = (popularity) => {
+        if (popularity >= 80) return "Muy Popular";
+        if (popularity >= 60) return "Popular";
+        if (popularity >= 40) return "Conocido";
+        return "Emergente";
+    };
+
+    const handleCardClick = () => {
+        if (artist.external_urls?.spotify) {
+            window.open(artist.external_urls.spotify, '_blank');
+        }
+    };
+
+    const theme = getCardTheme(artist.popularity);
+
+    return (
+        <div
+            onClick={handleCardClick}
+            className={`group relative bg-gradient-to-br ${theme.bg} border ${theme.border} hover:${theme.borderHover} rounded-lg p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl ${theme.shadow} ${className} cursor-pointer`}
+        >
+            {/* Badge de posición */}
+            {position && (
+                <div className={`absolute -top-3 -left-3 w-12 h-12 bg-gradient-to-br ${theme.badge} rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg`}>
+                    #{position}
+                </div>
+            )}
+
+            <div className="flex items-center space-x-6">
+                {/* Imagen del artista */}
+                <div className="relative flex-shrink-0">
+                    <img
+                        src={artist.images[0]?.url}
+                        alt={artist.name}
+                        className="w-32 h-32 object-cover rounded-lg shadow-lg"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-lg"></div>
+                </div>
+
+                {/* Información del artista */}
+                <div className="flex-1 space-y-4">
+                    <div>
+                        <h3 className={`text-2xl font-bold text-white ${theme.titleHover} transition-colors duration-300 mb-2`}>
+                            {artist.name}
+                        </h3>
+
+                        {/* Géneros */}
+                        {artist.genres && artist.genres.length > 0 && (
+                            <div className="flex flex-wrap gap-2 mb-4">
+                                {artist.genres.slice(0, 5).map((genre, idx) => (
+                                    <span
+                                        key={idx}
+                                        className={`px-3 py-1 bg-gradient-to-r ${theme.genreBg} border ${theme.genreBorder} rounded-full text-sm text-[#ecf0f1] font-medium ${theme.genreHover} hover:text-white transition-all duration-200`}
+                                    >
+                                        {genre}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Estadísticas */}
+                    <div className="grid grid-cols-2 gap-6">
+                        {/* Popularidad */}
+                        <div className={`bg-gradient-to-br ${theme.statBg} p-4 rounded-lg border ${theme.statBorder}`}>
+                            <div className="flex items-center justify-between mb-2">
+                                <span className="text-[#b3b3b3] text-sm font-medium">Popularidad</span>
+                                <div className="flex items-center space-x-2">
+                                    <div className={`w-2 h-2 ${theme.pulseColor} rounded-full animate-pulse`}></div>
+                                    <span className="text-sm text-[#ecf0f1]">
+                                        {getPopularityText(artist.popularity)}
+                                    </span>
+                                </div>
+                            </div>
+                            <div className={`text-2xl font-bold ${getPopularityColor(artist.popularity)}`}>
+                                {artist.popularity}%
+                            </div>
+                            {/* Barra de popularidad */}
+                            <div className="w-full bg-[#34495e] rounded-full h-2 mt-2">
+                                <div
+                                    className={`bg-gradient-to-r ${theme.barBg} h-2 rounded-full transition-all duration-500`}
+                                    style={{ width: `${artist.popularity}%` }}
+                                ></div>
+                            </div>
+                        </div>
+
+                        {/* Seguidores */}
+                        {artist.followers && (
+                            <div className={`bg-gradient-to-br ${theme.statBg} p-4 rounded-lg border ${theme.statBorder}`}>
+                                <span className="text-[#ecf0f1] text-sm font-medium block mb-2">Seguidores</span>
+                                <div className="text-2xl font-bold text-white">
+                                    {artist.followers.total.toLocaleString()}
+                                </div>
+                                <div className="text-[#ecf0f1] text-sm mt-1">
+                                    en Spotify
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* Indicador visual de que es clickeable */}
+            <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className={`w-8 h-8 bg-gradient-to-br ${theme.badge} rounded-full flex items-center justify-center shadow-lg`}>
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    );
+}

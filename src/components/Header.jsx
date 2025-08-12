@@ -31,7 +31,7 @@ export default function Header({ session }) {
           {/* Logo de Aiplify */}
           <div className="flex items-center">
             <Image
-              src="/aiplify.svg"
+              src="/aiplifycolor.svg"
               alt="Aiplify"
               width={120}
               height={32}
