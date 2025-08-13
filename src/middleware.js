@@ -5,18 +5,19 @@ export async function middleware(req) {
   const token = await getToken({ req });
   const { pathname } = req.nextUrl;
 
-  // Si el usuario ya está autenticado y va al login se manda a /home
-  if (pathname === "/" && token) {
+  // Usuario logueado intentando ir al login ("/")
+  if (token && pathname === "/") {
     return NextResponse.redirect(new URL("/home", req.url));
   }
 
-  // Si intenta entrar a /home y no está autenticado se mandarla al login
-  if (pathname.startsWith("/home") && !token) {
+  // Usuario NO logueado intentando ir a cualquier ruta distinta de "/"
+  if (!token && pathname !== "/") {
     return NextResponse.redirect(new URL("/", req.url));
   }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/home/:path*", "/stats/:path*"],
+  matcher: ["/", "/home/:path*", "/stats/:path*",],
 };
