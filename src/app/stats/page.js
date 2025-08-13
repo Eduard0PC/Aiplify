@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import HomeClient from "./HomeClient";
+import StatsClient from "./StatsClient";
 import { analizarConOpenRouter } from "@/lib/ia";
 
 const defaultMessage = {
@@ -22,7 +22,7 @@ async function obtenerMensajeIACanciones(songNames, timeRange) {
   return await analizarConOpenRouter(prompt);
 }
 
-export default async function Home(props) {
+export default async function Stats(props) {
   const searchParams = await props.searchParams;
   const timeRange = searchParams.time_range || "short_term";
 
@@ -52,7 +52,7 @@ export default async function Home(props) {
   const mensajeIACanciones = await obtenerMensajeIACanciones(topSongs.map(s => s.name), timeRange);
 
   return (
-    <HomeClient
+    <StatsClient
       timeRange={timeRange}
       topArtists={topArtists}
       topSongs={topSongs}

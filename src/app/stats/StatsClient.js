@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import ArtistCard from "@/components/ArtistCard";
 import SongCard from "@/components/SongCard";
 
-export default function HomeClient({ timeRange, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones }) {
+export default function StastsClient({ timeRange, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones }) {
   const router = useRouter();
 
   const changeRange = (nuevo) => {

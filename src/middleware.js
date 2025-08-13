@@ -18,5 +18,5 @@ export async function middleware(req) {
 }
 
 export const config = {
-  matcher: ["/", "/home/:path*"],
+  matcher: ["/", "/home/:path*", "/stats/:path*"],
 };
