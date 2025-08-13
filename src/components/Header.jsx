@@ -8,6 +8,24 @@ import SpotifyIcon from '@/components/icons/SpotifyIcon';
 export default function Header({ session }) {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const profileRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(!!session?.user)
+
+  useEffect(() => {
+    if (!session?.user) {
+      const handleScroll = () => {
+        if (window.scrollY > 170) {
+          setIsVisible(true);
+        } else {
+          setIsVisible(false);
+        }
+      };
+
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    } else {
+      setIsVisible(true);
+    }
+  }, [session]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -25,7 +43,10 @@ export default function Header({ session }) {
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-sm border-b border-white/10">
+    <header
+      className={`fixed top-0 w-full z-50 bg-black/20 backdrop-blur-sm border-b border-white/10 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo de Aiplify */}
