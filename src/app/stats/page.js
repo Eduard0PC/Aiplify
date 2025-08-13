@@ -52,6 +52,16 @@ export default async function Stats(props) {
   const dataSongs = await resSongs.json();
   const topSongs = dataSongs.items || [];
 
+  function mainstream(items) {
+    if (!items.length) return 0;
+    const average = items.reduce((acc, item) => acc + item.popularity, 0) / items.length;
+    return Math.round(average);
+  }
+
+  const mainstreamArtistas = mainstream(topArtists);
+  const mainstreamCanciones = mainstream(topSongs);
+  const mainstreamTotal = Math.round((mainstreamArtistas + mainstreamCanciones) / 2);
+
   // Mensajes IA 
   const mensajeIAArtistas = await obtenerMensajeIAArtistas(topArtists.map(a => a.name), timeRange);
   const mensajeIACanciones = await obtenerMensajeIACanciones(topSongs.map(s => s.name), timeRange);
@@ -63,6 +73,7 @@ export default async function Stats(props) {
       topSongs={topSongs}
       mensajeIAArtistas={mensajeIAArtistas}
       mensajeIACanciones={mensajeIACanciones}
+      mainstream={mainstreamTotal}
     />
   );
 }

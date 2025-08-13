@@ -2,8 +2,9 @@
 import { useRouter } from "next/navigation";
 import ArtistCard from "@/components/ArtistCard";
 import SongCard from "@/components/SongCard";
+import MainstreamChart from "@/components/MusicGraph";
 
-export default function StastsClient({ timeRange, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones }) {
+export default function StastsClient({ timeRange, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones, mainstream }) {
   const router = useRouter();
 
   const changeRange = (nuevo) => {
@@ -30,7 +31,7 @@ export default function StastsClient({ timeRange, topArtists, topSongs, mensajeI
           De toda la vida 
         </button>
       </div>
-
+      <MainstreamChart mainstream={mainstream} />
       {/* Artistas */}
       <div className="text-center mb-12">
         <h2 className="text-4xl font-bold mb-4">Tus Artistas Más Escuchados</h2>
