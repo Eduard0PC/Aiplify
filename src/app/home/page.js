@@ -5,6 +5,11 @@ import { analizarConOpenRouter } from "@/lib/ia";
 
 const defaultMessage = "Disfruta de tu música favorita";
 
+export const metadata = {
+  title: "Home - Aiplify",
+  description: "Revisa tu artista y canción favorita, ademas de poder acceder a más funciones",
+};
+
 async function obtenerMensajeIA(artistName, songName) {
   if (!artistName && !songName) return defaultMessage;
 

@@ -3,6 +3,11 @@ import { authOptions } from "@/lib/auth";
 import StatsClient from "./StatsClient";
 import { analizarConOpenRouter } from "@/lib/ia";
 
+export const metadata = {
+  title: "Stats - Aiplify",
+  description: "Revisa tus artistas y canciones favoritas",
+};
+
 const defaultMessage = {
   artists: "Disfruta de tus artistas favoritos",
   songs: "Disfruta de tus canciones favoritas",
