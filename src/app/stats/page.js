@@ -13,19 +13,43 @@ const defaultMessage = {
   songs: "Disfruta de tus canciones favoritas",
 };
 
+function traducirTimeRange(timeRange) {
+  const equivalencias = {
+    short_term: "las últimas 4 semanas",
+    medium_term: "los últimos 6 meses",
+    long_term: "toda su vida"
+  };
+  return equivalencias[timeRange] || timeRange;
+}
+
 async function obtenerMensajeIAArtistas(artistNames, timeRange) {
   if (!artistNames.length) return defaultMessage.artists;
-  const prompt = `Crea una frase breve e ingeniosa sobre mis artistas más escuchados (${timeRange}): ${artistNames.join(', ')}.
-  Hazla divertida y original, como si fuera un comentario espontáneo.`;
+  const periodo = traducirTimeRange(timeRange);
+  const prompt = `
+    Durante ${periodo}, esta persona estuvo escuchando estos artistas mucho más tiempo: ${artistNames.join(', ')}.
+    Escribe **una sola frase** breve, ingeniosa y divertida que:
+    1. Incluya una referencia clara y reconocible a uno o más de estos artistas.
+    2. Mencione de forma natural el periodo de tiempo "${periodo}", integrándolo como parte del chiste o comentario.
+    La frase debe dirigirse a esta persona como si alguien más hablara, evitando clichés y explicaciones.
+    No uses comillas: escribe únicamente la frase final.
+  `;
   return await analizarConOpenRouter(prompt);
 }
 
 async function obtenerMensajeIACanciones(songNames, timeRange) {
   if (!songNames.length) return defaultMessage.songs;
-  const prompt = `Crea una frase breve e ingeniosa sobre mis canciones más escuchadas (${timeRange}): ${songNames.join(', ')}.
-  Hazla divertida y original, como si fuera un comentario espontáneo.`;
+  const periodo = traducirTimeRange(timeRange);
+  const prompt = `
+    Durante ${periodo}, esta persona escuchó estas canciones mucho más tiempo: ${songNames.join(', ')}.
+    Escribe **una sola frase** breve, ingeniosa y divertida que:
+    1. Juegue creativamente con los títulos de estas canciones.
+    2. Mencione de manera natural el periodo de tiempo "${periodo}" como parte del chiste o comentario.
+    La frase debe dirigirse a esta persona como si alguien más hablara, evitando clichés y explicaciones.
+    No uses comillas: escribe únicamente la frase final.
+  `;
   return await analizarConOpenRouter(prompt);
 }
+
 
 export default async function Stats(props) {
   const searchParams = await props.searchParams;
