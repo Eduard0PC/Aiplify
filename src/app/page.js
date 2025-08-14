@@ -11,7 +11,7 @@ export default function LoginPage() {
       {/* Fondo*/}
       <div className="absolute inset-0 -z-10 min-h-screen w-full [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,rgba(29,185,84,0.8)_100%)]"></div>
 
-      <section className="h-screen flex flex-col items-center justify-center">
+      <section id="#aiplify" className="h-screen flex flex-col items-center justify-center">
         <Image src="/aiplify.svg" alt="Aiplify Logo" width={500} height={80} priority />
 
         <p className="text-gray-400 max-w-lg text-center mt-8 mb-8 text-lg">

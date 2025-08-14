@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { useSession, signOut, signIn } from 'next-auth/react';
+import { signOut, signIn } from 'next-auth/react';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
+import { useRouter } from 'next/navigation';
 
 export default function Header({ session }) {
+  const router = useRouter();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const profileRef = useRef(null);
   const [isVisible, setIsVisible] = useState(!!session?.user)
@@ -37,9 +39,18 @@ export default function Header({ session }) {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
   const handleSignOut = () => {
     signOut({ callbackUrl: "/" });
     setShowProfileMenu(false);
+  };
+
+    const handleLogoClick = () => {
+    if (session?.user) {
+      router.push('/home'); 
+    } else {
+      router.push('#aiplify'); 
+    }
   };
 
   return (
@@ -50,7 +61,7 @@ export default function Header({ session }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo de Aiplify */}
-          <div className="flex items-center">
+          <div className="cursor-pointer flex items-center" onClick={handleLogoClick}>
             <Image
               src="/aiplifycolor.svg"
               alt="Aiplify"
