@@ -20,7 +20,7 @@ export default function LoginPage() {
 
         <button
           onClick={() => signIn("spotify")}
-          className="flex items-center gap-3 bg-green-500 hover:bg-green-400 text-black font-semibold px-8 py-4 rounded-full shadow-lg text-lg"
+          className="cursor-pointer flex items-center gap-3 bg-green-500 hover:bg-green-400 text-black font-semibold px-8 py-4 rounded-full shadow-lg text-lg"
         >
           <SpotifyIcon className="size-6" />
           Iniciar sesión con Spotify

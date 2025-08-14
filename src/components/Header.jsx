@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { signOut, signIn } from 'next-auth/react';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
 import { useRouter } from 'next/navigation';
+import LogoutIcon from './icons/LogoutIcon';
 
 export default function Header({ session }) {
   const router = useRouter();
@@ -45,11 +46,11 @@ export default function Header({ session }) {
     setShowProfileMenu(false);
   };
 
-    const handleLogoClick = () => {
+  const handleLogoClick = () => {
     if (session?.user) {
-      router.push('/home'); 
+      router.push('/home');
     } else {
-      router.push('#aiplify'); 
+      router.push('#aiplify');
     }
   };
 
@@ -123,8 +124,9 @@ export default function Header({ session }) {
                   <div className="py-1">
                     <button
                       onClick={handleSignOut}
-                      className="w-full text-left px-4 py-2 text-white hover:bg-white/10 transition-colors duration-200 flex items-center space-x-2"
+                      className="w-full px-4 py-2 text-red-500 hover:bg-white/10 transition-colors duration-200 flex items-center justify-center space-x-2"
                     >
+                      <LogoutIcon className="size-5" />
                       <span>Cerrar sesión</span>
                     </button>
                   </div>
