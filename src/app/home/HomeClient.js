@@ -5,6 +5,8 @@ import ActionCard from "@/components/ActionCard";
 import StatsIcon from "@/components/icons/StatsIcon";
 import PlaylistIcon from "@/components/icons/PlaylistIcon";
 import { useRouter } from "next/navigation";
+import NoMusic from "@/components/icons/NoMusic";
+import NoArtist from "@/components/icons/NoArtist";
 
 export default function HomeClient({ topArtist, topSong, mensajeIA }) {
   const router = useRouter();
@@ -43,7 +45,10 @@ export default function HomeClient({ topArtist, topSong, mensajeIA }) {
             barBg: "from-[#ff00ff] to-[#8e2de2]"
           }} />
         ) : (
-          <p className="text-center text-gray-400 text-lg">No hay artistas disponibles</p>
+          <div className="text-center">
+            <NoArtist className="size-16 text-gray-600 mx-auto mb-4" />
+            <p className="text-gray-400 text-lg">No hay artistas disponibles. Escucha mas artístas</p>
+          </div>
         )}
       </div>
 
@@ -66,7 +71,10 @@ export default function HomeClient({ topArtist, topSong, mensajeIA }) {
             barBg: "from-[#ff6a33] to-[#ffc233]"
           }} />
         ) : (
-          <p className="text-center text-gray-400 text-lg">No hay canciones disponibles</p>
+          <div className="text-center">
+            <NoMusic className="size-16 text-gray-600 mx-auto mb-4" />
+            <p className="text-gray-400 text-lg">No hay Música disponible. Escucha mas canciones para mostrar</p>
+          </div>
         )}
       </div>
 

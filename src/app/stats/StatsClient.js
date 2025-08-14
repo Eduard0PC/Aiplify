@@ -28,7 +28,7 @@ export default function StastsClient({ timeRange, topArtists, topSongs, mensajeI
         <button
           onClick={() => changeRange("long_term")}
           className={`cursor-pointer border px-4 py-2 rounded ${timeRange === "long_term" ? "bg-green-500/10 border-green-500" : "bg-gray-700/10 border-gray-700"}`}>
-          De toda la vida 
+          De toda la vida
         </button>
       </div>
       <MainstreamChart mainstream={mainstream} />
@@ -38,9 +38,16 @@ export default function StastsClient({ timeRange, topArtists, topSongs, mensajeI
         <p className="text-[#b3b3b3] text-lg">{mensajeIAArtistas}</p>
       </div>
       <div className="space-y-6 mb-16">
-        {topArtists.map((artist, index) => (
-          <ArtistCard key={artist.id} artist={artist} position={index + 1} />
-        ))}
+        {topArtists.length > 0 ? (
+          topArtists.map((artist, index) => (
+            <ArtistCard key={artist.id} artist={artist} position={index + 1} />
+          ))
+        ) : (
+          <div className="text-center">
+            <NoArtist className="size-16 text-gray-600 mx-auto mb-4" />
+            <p className="text-gray-400 text-lg">No hay artistas disponibles. Escucha más artistas</p>
+          </div>
+        )}
       </div>
 
       {/* Canciones */}
@@ -49,9 +56,16 @@ export default function StastsClient({ timeRange, topArtists, topSongs, mensajeI
         <p className="text-[#b3b3b3] text-lg">{mensajeIACanciones}</p>
       </div>
       <div className="space-y-6">
-        {topSongs.map((song, index) => (
-          <SongCard key={song.id} song={song} position={index + 1} />
-        ))}
+        {topSongs.length > 0 ? (
+          topSongs.map((song, index) => (
+            <SongCard key={song.id} song={song} position={index + 1} />
+          ))
+        ) : (
+          <div className="text-center">
+            <NoMusic className="size-16 text-gray-600 mx-auto mb-4" />
+            <p className="text-gray-400 text-lg">No hay canciones disponibles. Escucha más música</p>
+          </div>
+        )}
       </div>
     </div>
   );
