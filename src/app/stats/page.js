@@ -17,7 +17,7 @@ function traducirTimeRange(timeRange) {
   const equivalencias = {
     short_term: "las últimas 4 semanas",
     medium_term: "los últimos 6 meses",
-    long_term: "toda su vida"
+    long_term: "de toda su vida"
   };
   return equivalencias[timeRange] || timeRange;
 }
@@ -93,6 +93,7 @@ export default async function Stats(props) {
   return (
     <StatsClient
       timeRange={timeRange}
+      tiempoRango={traducirTimeRange(timeRange)}
       topArtists={topArtists}
       topSongs={topSongs}
       mensajeIAArtistas={mensajeIAArtistas}

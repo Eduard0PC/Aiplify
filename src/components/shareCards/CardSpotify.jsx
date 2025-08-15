@@ -1,0 +1,30 @@
+export default function CardSpotify({ type, items, tiempoRango }) {
+  return (
+    <div className="bg-[#181818] p-4 rounded-lg text-white w-[350px]">
+      <h2 className="text-2xl font-bold mb-4">
+        {type === "artists"
+          ? `Artistas más escuchados ${tiempoRango} en Spotify`
+          : `Canciones más escuchadas ${tiempoRango} en Spotify`}
+      </h2>
+      {type === "artists" &&
+        items.map((a, i) => (
+          <div key={i} className="flex items-center gap-3 mb-2">
+            <img src={a.images?.[0]?.url} className="w-12 h-12 rounded-full" />
+            <span className="font-semibold">{a.name}</span>
+          </div>
+        ))}
+
+      {type === "songs" &&
+        items.map((s, i) => (
+          <div key={i} className="flex items-center gap-3 mb-2">
+            <img src={s.album.images?.[0]?.url} className="w-12 h-12 rounded-lg" />
+            <div>
+              <div className="font-bold">{s.name}</div>
+              <div className="text-sm opacity-70">{s.artists[0]?.name}</div>
+            </div>
+          </div>
+        ))}
+        <h3 className="text-gray-600/30 text-center">Hecho con Aiplify.vercel.app</h3>
+    </div>
+  );
+}
