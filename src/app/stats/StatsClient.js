@@ -7,6 +7,8 @@ import MainstreamChart from "@/components/MusicGraph";
 import { toPng } from 'html-to-image';
 import CardSpotify from "@/components/shareCards/CardSpotify";
 import CardCode from "@/components/shareCards/CardCode";
+import CardNeon from "@/components/shareCards/CardNeon";
+import CardClassic from "@/components/shareCards/CardClassic";
 
 export default function StatsClient({ timeRange, tiempoRango, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones, mainstream }) {
   const router = useRouter();
@@ -16,8 +18,10 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
   const cardRef = useRef(null);
 
   const templates = {
+    classic: CardClassic,
     spotify: CardSpotify,
     code: CardCode,
+    neon: CardNeon,
   };
 
   const SelectedCard = templates[selectedTemplate];
@@ -124,8 +128,8 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-50 z-50">
-          <div className="bg-[#121212] p-6 rounded-lg relative max-h-[86vh] overflow-y-auto mt-12">
+        <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-50 z-50 p-2 sm:p-0">
+          <div className="bg-[#121212] p-4 sm:p-6 rounded-lg relative max-h-[86vh] w-full sm:w-auto overflow-y-auto mt-14">
             <button
               onClick={closeShare}
               className="cursor-pointer absolute top-2 right-2 text-gray-400 hover:text-white text-xl"
@@ -134,23 +138,21 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
             </button>
 
             {/* Selector de plantilla */}
-            <div className="flex gap-2 mb-4"> 
-              <button
-                onClick={() => setSelectedTemplate("spotify")}
-                className="px-3 py-1 bg-green-600 text-white rounded"
+            <div className="mb-4 justify-center flex">
+              <select
+                value={selectedTemplate}
+                onChange={(e) => setSelectedTemplate(e.target.value)}
+                className="px-10 py-2 bg-[#1e1e1e] text-white rounded text-sm sm:text-base border border-gray-600"
               >
-                Spotify
-              </button>
-              <button
-                onClick={() => setSelectedTemplate("code")}
-                className="px-3 py-1 bg-gray-300 rounded"
-              >
-                Code
-              </button>
+                <option value="classic">Clásica</option>
+                <option value="spotify">Spotify</option>
+                <option value="code">Code</option>
+                <option value="neon">Neón</option>
+              </select>
             </div>
 
             {/* Vista previa de la tarjeta */}
-            <div ref={cardRef}>
+            <div ref={cardRef} className="max-w-full">
               <SelectedCard
                 type={shareType}
                 items={shareType === "artists" ? topArtists : topSongs}
@@ -160,13 +162,14 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
 
             <button
               onClick={downloadImage}
-              className="mt-4 w-full bg-green-600 py-2 rounded text-white"
+              className="mt-4 w-full bg-green-600 py-2 rounded text-white text-sm sm:text-base"
             >
               Descargar
             </button>
           </div>
         </div>
       )}
+
     </div>
   );
 }
