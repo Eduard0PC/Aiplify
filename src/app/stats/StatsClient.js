@@ -9,6 +9,7 @@ import CardSpotify from "@/components/shareCards/CardSpotify";
 import CardCode from "@/components/shareCards/CardCode";
 import CardNeon from "@/components/shareCards/CardNeon";
 import CardClassic from "@/components/shareCards/CardClassic";
+import CardRetro from "@/components/shareCards/CardRetro";
 
 export default function StatsClient({ timeRange, tiempoRango, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones, mainstream }) {
   const router = useRouter();
@@ -22,6 +23,7 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
     spotify: CardSpotify,
     code: CardCode,
     neon: CardNeon,
+    retro: CardRetro,
   };
 
   const SelectedCard = templates[selectedTemplate];
@@ -148,6 +150,7 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
                 <option value="spotify">Spotify</option>
                 <option value="code">Code</option>
                 <option value="neon">Neón</option>
+                <option value="retro">Retro</option>
               </select>
             </div>
 
