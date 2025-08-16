@@ -60,36 +60,27 @@ export default async function Stats(props) {
 
   const accessToken = session.accessToken;
 
-  // Fetch artistas
-  const resArtists = await fetch(`https://api.spotify.com/v1/me/top/artists?limit=5&time_range=${timeRange}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    next: { revalidate: 0 },
-  });
+  // Fetch de top artists y songs
+  const [resArtists, resSongs] = await Promise.all([
+    fetch(`https://api.spotify.com/v1/me/top/artists?limit=50&time_range=${timeRange}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      next: { revalidate: 0 },
+    }),
+    fetch(`https://api.spotify.com/v1/me/top/tracks?limit=50&time_range=${timeRange}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      next: { revalidate: 0 },
+    }),
+  ]);
+
   const dataArtists = await resArtists.json();
-  const topArtists = dataArtists.items || [];
-
-  // Fetch canciones
-  const resSongs = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=5&time_range=${timeRange}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    next: { revalidate: 0 },
-  });
   const dataSongs = await resSongs.json();
-  const topSongs = dataSongs.items || [];
 
-  // Fecth de top 50 
-  const resArtists50 = await fetch(`https://api.spotify.com/v1/me/top/artists?limit=50&time_range=${timeRange}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    next: { revalidate: 0 },
-  });
-  const dataArtists50 = await resArtists50.json();
-  const topArtists50 = dataArtists50.items || [];
+  const topArtists50 = dataArtists.items || [];
+  const topSongs50 = dataSongs.items || [];
 
-  const resSongs50 = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=50&time_range=${timeRange}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    next: { revalidate: 0 },
-  });
-  const dataSongs50 = await resSongs50.json();
-  const topSongs50 = dataSongs50.items || [];
+  // Solo los primeros 5 para UI / IA
+  const topArtists = topArtists50.slice(0, 5);
+  const topSongs = topSongs50.slice(0, 5);
 
   function obtenerTopGeneros(artists, limit) {
     const generoCount = {};
