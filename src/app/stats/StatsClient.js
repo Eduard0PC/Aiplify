@@ -135,22 +135,34 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
         )}
       </div>
       <div className="mt-16">
-        <h2 className="text-4xl font-bold text-center mb-4">Tus Géneros Más Escuchados</h2>
-        <ul className="space-y-3 text-center">
+        <h2 className="text-4xl font-bold text-center mb-8">Tus Géneros Más Escuchados</h2>
+
+        <div className="flex flex-col gap-4">
           {topGenres.length > 0 ? (
             topGenres.map((g, i) => (
-              <li
+              <div
                 key={i}
-                className="text-lg text-gray-200"
+                className="relative bg-gradient-to-br from-[#1db954]/20 via-[#1db954]/10 to-transparent 
+                     border border-[#1db954]/40 hover:border-[#1db954] 
+                     rounded-xl p-4 flex items-center gap-4
+                     transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
               >
-                {i + 1}. {g.genre}
-              </li>
+                <span className="w-8 h-8 bg-[#1db954] text-black font-bold flex items-center justify-center rounded-full shadow-md">
+                  {i + 1}
+                </span>
+                <span className="flex-1 text-white text-center font-medium text-xl">
+                  {g.genre}
+                </span>
+              </div>
             ))
           ) : (
-            <p className="text-gray-400 text-lg">No hay géneros disponibles todavía.</p>
+            <p className="text-gray-400 text-lg text-center">
+              No hay géneros disponibles todavía.
+            </p>
           )}
-        </ul>
+        </div>
       </div>
+
 
       {modalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-50 z-50 p-2 sm:p-0">
