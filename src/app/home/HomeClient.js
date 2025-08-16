@@ -15,7 +15,7 @@ export default function HomeClient({ topArtist, topSong, mensajeIA }) {
     router.push("/stats");
   }
   const handlePlaylist = () => {
-    alert("ualala");
+    alert("PROXIMAMENTE");
   }
   return (
     <div className="mt-20 min-h-screen p-8 max-w-4xl mx-auto">
