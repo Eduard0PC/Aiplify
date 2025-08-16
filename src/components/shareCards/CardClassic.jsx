@@ -52,7 +52,7 @@ export default function CardClassic({ type, items, tiempoRango }) {
       </section>
 
       <footer className="mt-6 text-center text-xs text-white/40">
-        Hecho con Aiplify.vercel.app
+        Aiplify.vercel.app
       </footer>
     </div>
   );

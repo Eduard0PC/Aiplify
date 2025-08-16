@@ -29,7 +29,7 @@ export default function CardCode({ type, items, tiempoRango }) {
         {"\n}"}
       </pre>
       <div className="mt-3 text-gray-500 text-xs text-center">
-        // Hecho con Aiplify.vercel.app
+        // Aiplify.vercel.app
       </div>
     </div>
   );

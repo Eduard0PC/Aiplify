@@ -30,7 +30,7 @@ export default function CardRetro({ type, items, tiempoRango }) {
       </div>
 
       <div className="mt-6 text-center text-[10px] text-[#888] italic">
-        Hecho con Aiplify.vercel.app
+        Aiplify.vercel.app
       </div>
     </div>
   );

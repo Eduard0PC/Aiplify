@@ -24,7 +24,7 @@ export default function CardSpotify({ type, items, tiempoRango }) {
             </div>
           </div>
         ))}
-        <h3 className="text-gray-600/30 text-center">Hecho con Aiplify.vercel.app</h3>
+        <h3 className="text-gray-600/30 text-center">Aiplify.vercel.app</h3>
     </div>
   );
 }

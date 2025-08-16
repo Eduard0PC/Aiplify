@@ -39,7 +39,7 @@ export default function CardNeon({ type, items, tiempoRango }) {
                     ))}
             </div>
             <div className="mt-5 text-center text-xs text-[#ffffff80] drop-shadow-[0_0_2px_#39ff14] tracking-wider">
-                Hecho con Aiplify.vercel.app
+                Aiplify.vercel.app
             </div>
         </div>
     );
