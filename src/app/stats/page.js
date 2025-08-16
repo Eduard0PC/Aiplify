@@ -76,14 +76,47 @@ export default async function Stats(props) {
   const dataSongs = await resSongs.json();
   const topSongs = dataSongs.items || [];
 
+  // Fecth de top 50 
+  const resArtists50 = await fetch(`https://api.spotify.com/v1/me/top/artists?limit=50&time_range=${timeRange}`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    next: { revalidate: 0 },
+  });
+  const dataArtists50 = await resArtists50.json();
+  const topArtists50 = dataArtists50.items || [];
+
+  const resSongs50 = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=50&time_range=${timeRange}`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    next: { revalidate: 0 },
+  });
+  const dataSongs50 = await resSongs50.json();
+  const topSongs50 = dataSongs50.items || [];
+
+  function obtenerTopGeneros(artists, limit) {
+    const generoCount = {};
+
+    artists.forEach((artist) => {
+      artist.genres.forEach((genre) => {
+        generoCount[genre] = (generoCount[genre] || 0) + 1;
+      });
+    });
+
+    return Object.entries(generoCount)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([genre, count]) => ({ genre, count }));
+  }
+
+  const topGenres = obtenerTopGeneros(topArtists50, 5);
+
   function mainstream(items) {
     if (!items.length) return 0;
     const average = items.reduce((acc, item) => acc + item.popularity, 0) / items.length;
     return Math.round(average);
   }
 
-  const mainstreamArtistas = mainstream(topArtists);
-  const mainstreamCanciones = mainstream(topSongs);
+  // mainstream con 50
+  const mainstreamArtistas = mainstream(topArtists50);
+  const mainstreamCanciones = mainstream(topSongs50);
   const mainstreamTotal = Math.round((mainstreamArtistas + mainstreamCanciones) / 2);
 
   // Mensajes IA 
@@ -96,6 +129,7 @@ export default async function Stats(props) {
       tiempoRango={traducirTimeRange(timeRange)}
       topArtists={topArtists}
       topSongs={topSongs}
+      topGenres={topGenres}
       mensajeIAArtistas={mensajeIAArtistas}
       mensajeIACanciones={mensajeIACanciones}
       mainstream={mainstreamTotal}

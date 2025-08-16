@@ -5,13 +5,17 @@ import ArtistCard from "@/components/ArtistCard";
 import SongCard from "@/components/SongCard";
 import MainstreamChart from "@/components/MusicGraph";
 import { toPng } from 'html-to-image';
+import NoArtist from "@/components/icons/NoArtist";
+import NoMusic from "@/components/icons/NoMusic";
 import CardSpotify from "@/components/shareCards/CardSpotify";
 import CardCode from "@/components/shareCards/CardCode";
 import CardNeon from "@/components/shareCards/CardNeon";
 import CardClassic from "@/components/shareCards/CardClassic";
 import CardRetro from "@/components/shareCards/CardRetro";
+import CardFlyer from "@/components/shareCards/CardFlyer";
+import CardDigital from "@/components/shareCards/CardDigital";
 
-export default function StatsClient({ timeRange, tiempoRango, topArtists, topSongs, mensajeIAArtistas, mensajeIACanciones, mainstream }) {
+export default function StatsClient({ timeRange, tiempoRango, topArtists, topSongs, topGenres, mensajeIAArtistas, mensajeIACanciones, mainstream }) {
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
   const [shareType, setShareType] = useState(null); // 'artists' o 'songs'
@@ -24,6 +28,8 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
     code: CardCode,
     neon: CardNeon,
     retro: CardRetro,
+    flyer: CardFlyer,
+    digital: CardDigital,
   };
 
   const SelectedCard = templates[selectedTemplate];
@@ -128,6 +134,23 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
           </div>
         )}
       </div>
+      <div className="mt-16">
+        <h2 className="text-4xl font-bold text-center mb-4">Tus Géneros Más Escuchados</h2>
+        <ul className="space-y-3 text-center">
+          {topGenres.length > 0 ? (
+            topGenres.map((g, i) => (
+              <li
+                key={i}
+                className="text-lg text-gray-200"
+              >
+                {i + 1}. {g.genre}
+              </li>
+            ))
+          ) : (
+            <p className="text-gray-400 text-lg">No hay géneros disponibles todavía.</p>
+          )}
+        </ul>
+      </div>
 
       {modalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-50 z-50 p-2 sm:p-0">
@@ -151,6 +174,8 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
                 <option value="code">Code</option>
                 <option value="neon">Neón</option>
                 <option value="retro">Retro</option>
+                <option value="flyer">Flyer</option>
+                <option value="digital">Digital</option>
               </select>
             </div>
 
