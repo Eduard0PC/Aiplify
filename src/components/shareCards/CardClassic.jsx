@@ -6,11 +6,12 @@ export default function CardClassic({ type, items, tiempoRango }) {
           ? `Artistas más escuchados ${tiempoRango} en Spotify`
           : `Canciones más escuchadas ${tiempoRango} en Spotify`}
       </h2>
+
       {type === "artists" &&
         items.map((a, i) => (
-          <div key={i} className="flex items-center gap-3 mb-2">
+          <div key={i} className="border border-green-500/30 p-3 rounded-lg flex items-center bg-gradient-to-br from-[#1e2b0d] to-[#2a3a5a] gap-3 mb-2">
             <img src={a.images?.[0]?.url} className="w-12 h-12 rounded-lg" />
-            <span className="font-semibold text-green-400">{a.name}</span>
+            <span className="font-semibold text-xl">{a.name}</span>
           </div>
         ))}
 
@@ -24,7 +25,7 @@ export default function CardClassic({ type, items, tiempoRango }) {
             </div>
           </div>
         ))}
-        <h3 className="text-white/10 text-center">Hecho con Aiplify.vercel.app</h3>
+      <h3 className="text-white/10 text-center">Hecho con Aiplify.vercel.app</h3>
     </div>
   );
 }

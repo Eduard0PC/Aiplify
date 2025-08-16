@@ -14,7 +14,7 @@ export default function StatsClient({ timeRange, tiempoRango, topArtists, topSon
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
   const [shareType, setShareType] = useState(null); // 'artists' o 'songs'
-  const [selectedTemplate, setSelectedTemplate] = useState("spotify");
+  const [selectedTemplate, setSelectedTemplate] = useState("classic");
   const cardRef = useRef(null);
 
   const templates = {
